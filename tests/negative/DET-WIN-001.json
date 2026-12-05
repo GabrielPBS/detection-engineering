@@ -1,0 +1,156 @@
+[
+  {
+    "case_id": "N01",
+    "expected_match": false,
+    "rationale": "Visible window",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -WindowStyle Normal"
+    }
+  },
+  {
+    "case_id": "N02",
+    "expected_match": false,
+    "rationale": "No hidden argument",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -Command \"Get-Date\""
+    }
+  },
+  {
+    "case_id": "N03",
+    "expected_match": false,
+    "rationale": "Wrong image",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\cmd.exe",
+      "CommandLine": "cmd.exe /c echo -w Hidden"
+    }
+  },
+  {
+    "case_id": "N04",
+    "expected_match": false,
+    "rationale": "Unrelated word",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -Command \"Get-Item hidden.txt\""
+    }
+  },
+  {
+    "case_id": "N05",
+    "expected_match": false,
+    "rationale": "Not equivalent startup flag",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -Hidden"
+    }
+  },
+  {
+    "case_id": "N06",
+    "expected_match": false,
+    "rationale": "Value boundary",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -w HiddenFile"
+    }
+  },
+  {
+    "case_id": "N07",
+    "expected_match": false,
+    "rationale": "Parameter boundary",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -other-w Hidden"
+    }
+  },
+  {
+    "case_id": "N08",
+    "expected_match": false,
+    "rationale": "Null command line",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": null
+    }
+  },
+  {
+    "case_id": "N09",
+    "expected_match": false,
+    "rationale": "Missing command line",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    }
+  },
+  {
+    "case_id": "N10",
+    "expected_match": false,
+    "rationale": "Missing image",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "CommandLine": "powershell.exe -w Hidden"
+    }
+  },
+  {
+    "case_id": "N11",
+    "expected_match": false,
+    "rationale": "Executable name boundary",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Lab\\notpowershell.exe",
+      "CommandLine": "notpowershell.exe -w Hidden"
+    }
+  },
+  {
+    "case_id": "N12",
+    "expected_match": false,
+    "rationale": "Empty command line",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": ""
+    }
+  }
+]
