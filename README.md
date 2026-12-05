@@ -2,7 +2,7 @@
 
 Behavioral threat detection, Sigma, threat-informed defense and reproducible validation.
 
-**Status:** Initial scaffold and methodology. No production-ready detections or functioning CI are claimed.
+**Status:** One experimental Windows process creation detection with local fixture checks. Native backend validation and CI are pending.
 
 ## Objectives
 
@@ -21,13 +21,18 @@ Behavioral threat detection, Sigma, threat-informed defense and reproducible val
 | [docs](docs/methodology/README.md) | Lifecycle and review criteria |
 | [templates](docs/templates/detection.md) | Detection documentation template |
 | [coverage](coverage/README.md) | ATT&CK coverage records |
-| [scripts](scripts/README.md) | Planned automation |
+| [scripts](scripts/README.md) | Local checks and planned automation |
+
+## First detection
+
+[DET-WIN-001](detections/windows/DET-WIN-001.md) detects explicit hidden-window arguments on PowerShell process creation. The rule documentation includes reproducible local checks and their limitations.
 
 ## Roadmap
 
-- [ ] Author initial Sigma rules
-- [ ] Add positive and negative fixtures
-- [ ] Implement validation scripts and automated tests
+- [x] Author the initial Sigma rule
+- [x] Add positive, negative and boundary fixtures for the initial rule
+- [x] Add a local reference check for the initial rule
+- [ ] Implement reusable validation and regression testing
 - [ ] Implement GitHub Actions CI
 - [ ] Require successful CI checks and pull requests on main
 - [ ] Document native backend validation

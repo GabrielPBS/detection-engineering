@@ -1,0 +1,80 @@
+[
+  {
+    "case_id": "B01",
+    "expected_match": true,
+    "rationale": "Known lexical false positive: quoted script text",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -Command \"Write-Output ' -w Hidden '\""
+    }
+  },
+  {
+    "case_id": "B02",
+    "expected_match": true,
+    "rationale": "Known ambiguity: script argument after -File",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -File demo.ps1 -w Hidden"
+    }
+  },
+  {
+    "case_id": "B03",
+    "expected_match": true,
+    "rationale": "Quoted value at end",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -w \"Hidden\""
+    }
+  },
+  {
+    "case_id": "B04",
+    "expected_match": false,
+    "rationale": "Nonmatching value",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -w Hidden.txt"
+    }
+  },
+  {
+    "case_id": "B05",
+    "expected_match": false,
+    "rationale": "Unbalanced value quote",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -w \"Hidden"
+    }
+  },
+  {
+    "case_id": "B06",
+    "expected_match": true,
+    "rationale": "Normalized 4688 fixture",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 4688,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -WindowStyle Hidden -Command \"Get-Date\""
+    }
+  }
+]

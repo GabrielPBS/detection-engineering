@@ -1,0 +1,93 @@
+[
+  {
+    "case_id": "P01",
+    "expected_match": true,
+    "rationale": "Full parameter",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -WindowStyle Hidden -Command \"Get-Date\""
+    }
+  },
+  {
+    "case_id": "P02",
+    "expected_match": true,
+    "rationale": "Short parameter",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -w hidden -Command \"Get-Date\""
+    }
+  },
+  {
+    "case_id": "P03",
+    "expected_match": true,
+    "rationale": "PowerShell 7",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "CommandLine": "pwsh.exe -WindowStyle Hidden -Command \"Get-Date\""
+    }
+  },
+  {
+    "case_id": "P04",
+    "expected_match": true,
+    "rationale": "Case insensitive",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\WINDOWS\\SYSTEM32\\WINDOWSPOWERSHELL\\V1.0\\POWERSHELL.EXE",
+      "CommandLine": "powershell.exe -WINDOWSTYLE HIDDEN"
+    }
+  },
+  {
+    "case_id": "P05",
+    "expected_match": true,
+    "rationale": "Tab and quoted value",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "powershell.exe",
+      "CommandLine": "powershell.exe -w\t\"Hidden\""
+    }
+  },
+  {
+    "case_id": "P06",
+    "expected_match": true,
+    "rationale": "Multiple spaces and end of string",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -WindowStyle   Hidden"
+    }
+  },
+  {
+    "case_id": "P07",
+    "expected_match": true,
+    "rationale": "Authorized maintenance can match; positive means rule match, not maliciousness",
+    "event": {
+      "Computer": "LAB-WIN01",
+      "EventID": 1,
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "User": "LAB\\analyst",
+      "Image": "pwsh.exe",
+      "CommandLine": "pwsh.exe -w Hidden -File maintenance.ps1"
+    }
+  }
+]
